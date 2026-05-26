@@ -1,5 +1,5 @@
 [README.md](https://github.com/user-attachments/files/28264581/README.md)
-# aruba-cx-campus-evpn
+# Aruba CX - Campus network with VSX and EVPN/VXLAN
 
 A hands-on EVE-NG lab exploring a campus EVPN/VXLAN fabric using **Aruba CX** switches in VSX pairs — and the design tensions that come with combining VSX active-active redundancy with an EVPN/VXLAN overlay.
 
@@ -9,7 +9,7 @@ A hands-on EVE-NG lab exploring a campus EVPN/VXLAN fabric using **Aruba CX** sw
 
 ## Background and Design Question
 
-Aruba's validated campus design places VSX pairs at the core and aggregation layers but does not include EVPN. Their DC design uses EVPN/VXLAN but without VSX on the spine tier. This lab deliberately sits in the overlap zone — asking whether the two can be meaningfully combined, and at what cost.
+Aruba's validated campus design includes topologies with VSX pairs at the core and aggregation layers, but these do not include EVPN. Their DC design uses EVPN/VXLAN but without VSX on the spine tier. This lab deliberately sits in the overlap zone — asking whether the two can be meaningfully combined, and at what cost.
 
 The requirements driving the question:
 
@@ -279,13 +279,13 @@ EVE-NG Community on Ubuntu, hosted on dedicated physical hardware (32GB RAM). Ar
 
 | Image | Version |
 |-------|---------|
-| ArubaOS-CX Simulation | 10.x |
+| ArubaOS-CX Simulation | 10.14 |
 
 ### Aruba CX image (EVE-NG import)
 
 ```bash
-mkdir -p /opt/unetlab/addons/qemu/arubacx-<version>
-cp <image>.qcow2 /opt/unetlab/addons/qemu/arubacx-<version>/hda.qcow2
+mkdir -p /opt/unetlab/addons/qemu/arubacx-10.14
+cp virtioa.qcow2 /opt/unetlab/addons/qemu/arubacx-10.14/virtioa.qcow2
 /opt/unetlab/wrappers/unl_wrapper -a fixpermissions
 ```
 
